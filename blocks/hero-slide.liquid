@@ -1,0 +1,93 @@
+
+<div class="swiper-slide hero-slide" {{ block.shopify_attributes }}>
+
+    {% if block.settings.banner != blank %}
+        <img
+            src="{{ block.settings.banner | image_url: width: 2000 }}"
+            alt="{{ block.settings.banner.alt | default: block.settings.heading | escape }}"
+            class="hero-slide__img"
+            width="{{ block.settings.banner.width }}"
+            height="{{ block.settings.banner.height }}"
+            loading="lazy"
+        />
+    {% endif %}
+
+    <div class="hero-slide__overlay"></div>
+
+    <div class="hero-slide__content">
+        <div class="container">
+            <div class="hero-slide__text">
+
+                {% if block.settings.sub_heading != blank %}
+                    <p class="hero-slide__eyebrow">
+                        {{ block.settings.sub_heading }}
+                    </p>
+                {% endif %}
+
+                {% if block.settings.heading != blank %}
+                    <h1 class="hero-slide__title">
+                        {{ block.settings.heading }}
+                    </h1>
+                {% endif %}
+
+                <div class="hero-slide__actions">
+                    {% content_for 'blocks' %}
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% schema %}
+{
+    "name": "Slide",
+    "tag": null,
+    "blocks": [
+        {
+            "type": "button"
+        }
+    ],
+    "settings": [
+        {
+            "type": "image_picker",
+            "id": "banner",
+            "label": "Banner Image"
+        },
+        {
+            "type": "text",
+            "id": "heading",
+            "label": "Heading",
+            "default": "Chasing the sun"
+        },
+        {
+            "type": "text",
+            "id": "sub_heading",
+            "label": "Sub Heading",
+            "default": "THE SUMMER EDIT"
+        }
+    ],
+    "presets": [
+        {
+            "name": "Slide",
+            "blocks": [
+                {
+                    "type": "button",
+                    "settings": {
+                        "label": "SHOP NOW",
+                        "variant": "primary"
+                    }
+                },
+                {
+                    "type": "button",
+                    "settings": {
+                        "label": "DISCOVER MORE",
+                        "variant": "secondary"
+                    }
+                }
+            ]
+        }
+    ]
+}
+{% endschema %}

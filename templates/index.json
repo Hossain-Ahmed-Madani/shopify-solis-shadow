@@ -13,28 +13,77 @@
       "type": "hero-slideshow",
       "blocks": {
         "slide1": {
-          "type": "slide_item",
+          "type": "hero-slide",
           "settings": {
-            "banner": "shopify://shop_images/159740.jpg",
+            "banner": "shopify://shop_images/stylish-man-in-bow-tie.jpg",
             "heading": "Chasing the sun",
-            "sub_heading": "THE SUMMER EDIT",
-            "primary_cta_label": "SHOP NOW",
-            "primary_cta_link": "/collections/all",
-            "secondary_cta_label": "DISCOVER MORE",
-            "secondary_cta_link": "/pages/about-us"
-          }
+            "sub_heading": "THE SUMMER EDIT"
+          },
+          "blocks": {
+            "button1": {
+              "type": "button",
+              "settings": {
+                "label": "SHOP NOW",
+                "link": "/collections/all",
+                "variant": "primary",
+                "button_class": "hero-slide__button",
+                "full_width": true
+              },
+              "blocks": {}
+            },
+            "button2": {
+              "type": "button",
+              "settings": {
+                "label": "DISCOVER MORE",
+                "link": "/pages/about-us",
+                "variant": "secondary",
+                "button_class": "hero-slide__button",
+                "full_width": true
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "button1",
+            "button2"
+          ]
         },
         "slide2": {
-          "type": "slide_item",
+          "type": "hero-slide",
           "settings": {
             "banner": "shopify://shop_images/black-and-blue-clothing-on-a-rack-in-a-sunlit-shop.jpg",
             "heading": "Catch the light",
-            "sub_heading": "THE GOLD EDIT",
-            "primary_cta_label": "SHOP GOLD",
-            "primary_cta_link": "/collections/gold",
-            "secondary_cta_label": "OUR STORY",
-            "secondary_cta_link": "/pages/about-us"
-          }
+            "sub_heading": "THE GOLD EDIT"
+          },
+          "blocks": {
+            "button_WT3aP4": {
+              "type": "button",
+              "name": "Button",
+              "settings": {
+                "label": "SHOP NOW",
+                "link": "shopify://products/abingdon-blue-preppy-stripe-shirt",
+                "variant": "primary",
+                "button_class": "hero-slide__button",
+                "full_width": true
+              },
+              "blocks": {}
+            },
+            "button3": {
+              "type": "button",
+              "settings": {
+                "label": "SHOP GOLD",
+                "link": "/collections/gold",
+                "variant": "secondary",
+                "button_class": "hero-slide__button",
+                "full_width": true
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "button_WT3aP4",
+            "button3"
+          ]
         }
       },
       "block_order": [
@@ -47,9 +96,9 @@
         "slide_auto_play": true
       }
     },
-    "main": {
-      "type": "index-section",
-      "settings": {}
+
+    "main" : {
+        "type": "index-section",
     }
   },
   "order": [

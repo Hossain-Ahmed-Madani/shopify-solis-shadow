@@ -1,0 +1,87 @@
+
+{% liquid
+    assign button_text = block.settings.label | default: 'Button'
+    assign button_variant = block.settings.variant | default: 'primary'
+    assign button_size = 'md'
+
+    assign button_classes = 'btn btn--' | append: button_variant | append: ' btn--' | append: button_size
+
+    assign custom_class = block.settings.button_class | strip
+
+    if custom_class != blank
+        assign button_classes = button_classes | append: ' ' | append: custom_class
+    endif
+
+    if block.settings.full_width
+        assign button_classes = button_classes | append: ' btn--full'
+    endif
+%}
+
+<a
+    href="{{ block.settings.link | default: '#' }}"
+    class="{{ button_classes | escape }}"
+    {{ block.shopify_attributes }}
+>
+    {{- button_text | escape -}}
+</a>
+
+{% schema %}
+{
+    "name": "Button",
+    "tag": null,
+    "settings": [
+        {
+            "type": "text",
+            "id": "label",
+            "label": "Button Label",
+            "default": "SHOP NOW"
+        },
+        {
+            "type": "url",
+            "id": "link",
+            "label": "Button Link"
+        },
+        {
+            "type": "select",
+            "id": "variant",
+            "label": "Button Variant",
+            "default": "primary",
+            "options": [
+                {
+                    "label": "Primary",
+                    "value": "primary"
+                },
+                {
+                    "label": "Secondary",
+                    "value": "secondary"
+                },
+                {
+                    "label": "Outlined",
+                    "value": "outlined"
+                },
+                {
+                    "label": "Text",
+                    "value": "text"
+                }
+            ]
+        },
+        {
+            "type": "text",
+            "id": "button_class",
+            "label": "Button CSS Class",
+            "default": "hero-slide__button"
+        },
+        {
+            "type": "checkbox",
+            "id": "full_width",
+            "label": "Full Width",
+            "default": true
+        }
+    ],
+    "presets": [
+        {
+            "name": "Button"
+        }
+    ]
+}
+{% endschema %}
