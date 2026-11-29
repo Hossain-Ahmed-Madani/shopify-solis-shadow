@@ -149,10 +149,20 @@
     "main": {
       "type": "index-section",
       "settings": {}
+    },
+    "shop_by_category_zkz69c": {
+      "type": "shop-by-category",
+      "name": "Home Category Section",
+      "settings": {
+        "home_category_section_heading": "Shop by Category",
+        "home_category_slide_navigation": true,
+        "home_category_slide_auto_play": false
+      }
     }
   },
   "order": [
     "heroslideshow",
+    "shop_by_category_zkz69c",
     "editorial_banner_XU9jBU",
     "main"
   ]

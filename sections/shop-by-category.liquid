@@ -1,62 +1,234 @@
+{% stylesheet %}
+    /* 3. SHOP BY CATEGORY CAROUSEL
+   -------------------------------------------------------------------------- */
+    .category-card {
+        display: block;
+    }
+
+    .category-card__media {
+        aspect-ratio: 1 / 1;
+        background-color: var(--color-bg-alt);
+        overflow: hidden;
+        margin-bottom: var(--space-5);
+    }
+
+    .category-card__img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 350ms ease;
+    }
+
+    .category-card:hover .category-card__img {
+        transform: scale(1.04);
+    }
+
+    .category-card__title {
+        font-size: var(--text-ui-sm-size);
+        line-height: var(--text-ui-sm-lh);
+        font-weight: 500;
+        color: var(--color-primary);
+    }
+
+    /* collection cart */
+    .collection-card {
+        display: block;
+    }
+
+    .collection-card__media {
+        position: relative;
+        aspect-ratio: 1 / 1;
+        background-color: var(--color-bg-alt);
+        overflow: hidden;
+        margin-bottom: var(--space-4);
+    }
+
+    .collection-card__img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 350ms ease;
+    }
+
+    .collection-card:hover .collection-card__img {
+        transform: scale(1.04);
+    }
+
+    .collection-card__cta {
+        position: absolute;
+        left: var(--space-5);
+        right: var(--space-5);
+        bottom: var(--space-5);
+        background-color: var(--color-primary);
+        color: var(--color-white);
+        font-size: var(--text-label-size);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        text-align: center;
+        padding: 9px 12px;
+        opacity: 0;
+        transform: translateY(6px);
+        transition: opacity var(--transition-base), transform var(--transition-base);
+    }
+
+    .collection-card:hover .collection-card__cta {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .collection-card__title {
+        font-size: var(--text-ui-sm-size);
+        line-height: var(--text-ui-sm-lh);
+        font-weight: 500;
+        color: var(--color-primary);
+        margin-bottom: 2px;
+    }
+
+    .collection-card__count {
+        font-size: var(--text-caption-size);
+        color: var(--color-muted);
+    }
+{% endstylesheet %}
+
+{% liquid
+    assign slide_navigation = section.settings.home_category_slide_navigation
+    assign slide_auto_play = section.settings.home_category_slide_auto_play
+    assign slide_count = shop.collections_count
+%}
+
+
 <!--
     ===================================================================
-    SECTION 3: OUR NEW ARRIVALS (Swiper)
+    SECTION 2: SHOP BY CATEGORY (Swiper)
     ===================================================================
 -->
-<section class="section-block" id="new-arrivals" style="padding-top: 0">
+<section class="section-block" id="categories">
     <div class="container">
         <div class="section-header">
-            <h2 class="heading-h2">Our New Arrivals</h2>
-            <div class="swiper-nav-group">
-                <button class="swiper-arrow-btn arrivals-prev" aria-label="Previous new arrivals">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-                        <polyline points="15 18 9 12 15 6"></polyline>
-                    </svg>
-                </button>
-                <button class="swiper-arrow-btn arrivals-next" aria-label="Next new arrivals">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-                        <polyline points="9 18 15 12 9 6"></polyline>
-                    </svg>
-                </button>
-            </div>
+            <h2 class="heading-h2">{{ section.settings.home_category_section_heading }}</h2>
+            {% if slide_navigation %}
+                <div class="swiper-nav-group">
+                    <button class="swiper-arrow-btn cat-prev" aria-label="Previous categories">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                    </button>
+                    <button class="swiper-arrow-btn cat-next" aria-label="Next categories">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            {% endif %}
         </div>
 
-        <div class="swiper arrivals-swiper">
-            <div class="swiper-wrapper" id="arrivalsWrapper"></div>
+        <div class="swiper category-swiper">
+            <div class="swiper-wrapper">
+                {% for collection in collections %}
+                    <div class="swiper-slide">
+                        <a href="{{ collection.url }}" class="collection-card">
+                            <div class="collection-card__media">
+                                {%- if collection.image -%}
+                                    {{ collection.image | image_url: width: 600 | image_tag: alt: collection.title, class: 'collection-card__img' }}
+                                {%- elsif collection.products.first.image -%}
+                                    {{ collection.products.first.image | image_url: width: 600 | image_tag: alt: collection.title, class: 'collection-card__img' }}
+                                {%- else -%}
+                                    {{ 'collection-1' | placeholder_svg_tag: 'collection-card__img' }}
+                                {%- endif -%}
+                                <span class="collection-card__cta">Explore Collection</span>
+                            </div>
+                            <h2 class="collection-card__title">{{ collection.title }}</h2>
+                            <p class="collection-card__count">{{ collection.all_products_count }} items</p>
+                        </a>
+                    </div>
+                {% endfor %}
+            </div>
         </div>
     </div>
 </section>
 
 <script>
-    const productImages = [
-        'https://placehold.co/600x660/F6F2ED/242220?text=Chandelier+Earrings',
-        'https://placehold.co/600x660/F6F2ED/242220?text=Stacked+Gold+Ring',
-        'https://placehold.co/600x660/F6F2ED/242220?text=Diamond+Cluster',
-        'https://placehold.co/600x660/F6F2ED/242220?text=Bypass+Ring',
-    ];
+    (function () {
+        function initCategorySwiper() {
 
-    const arrivalsData = [
-        { title: 'Classic Gold Three-Stone Diamond', img: productImages[0] },
-        { title: 'Classic Gold Three-Stone Diamond', img: productImages[1] },
-        { title: 'Classic Gold Three-Stone Diamond', img: productImages[2] },
-        { title: 'Classic Gold Three-Stone Diamond', img: productImages[3] },
-        { title: 'Classic Gold Three-Stone Diamond', img: productImages[0] },
-    ];
+            const navigationEnabled = {{ slide_navigation | json }};
+            const autoplayEnabled = {{ slide_auto_play | json }};
+            const slideCount = {{ slide_count }};
 
-    document.getElementById('arrivalsWrapper').innerHTML = arrivalsData.map((item) => createProductCardHTML(item, true)).join('');
+            if (slideCount <= 1) return;
 
-    if (typeof Swiper !== 'undefined') {
-        new Swiper('.arrivals-swiper', {
-            slidesPerView: 1.35,
-            spaceBetween: 16,
-            navigation: {
-                nextEl: '.arrivals-next',
-                prevEl: '.arrivals-prev',
-            },
-            breakpoints: {
-                640: { slidesPerView: 2.3, spaceBetween: 20 },
-                1024: { slidesPerView: 4, spaceBetween: 24 },
-            },
+
+            new Swiper('.category-swiper', {
+                slidesPerView: 1.35,
+                spaceBetween: 16,
+
+                ...(autoplayEnabled && {
+                    autoplay: {
+                        delay: 5500,
+                        disableOnInteraction: false,
+                    }
+                }),
+                ...(navigationEnabled && {
+                    navigation: {
+                        nextEl: '.cat-next',
+                        prevEl: '.cat-prev',
+                    },
+                }),
+                breakpoints: {
+                    640: { slidesPerView: 2.3, spaceBetween: 20 },
+                    1024: { slidesPerView: 4, spaceBetween: 24 },
+                },
+            });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initHeroSwiper);
+        } else {
+            initCategorySwiper();
+        }
+
+        document.addEventListener('shopify:section:load', function (event) {
+            if (event.detail.sectionId === '{{ section.id }}') {
+                initCategorySwiper();
+            }
         });
-    }
+    })();
 </script>
+
+{% schema %}
+{
+    "name": "Home Category Section",
+    "settings": [
+        {
+            "type": "text",
+            "id": "home_category_section_heading",
+            "label": "Heading",
+            "default": "Section Heading"
+        },
+        {
+            "type": "checkbox",
+            "id": "home_category_slide_navigation",
+            "label": "Navigation",
+            "default": true
+        },
+        {
+            "type": "checkbox",
+            "id": "home_category_slide_auto_play",
+            "label": "Auto play",
+            "default": false
+        }
+    ],
+
+    "presets": [
+        {
+            "name": "Home Category Section",
+            "settings": {
+                "home_category_section_heading": "Shop by Category",
+                "home_category_slide_navigation": true,
+                "home_category_slide_auto_play": false
+            }
+        }
+    ]
+}
+{% endschema %}

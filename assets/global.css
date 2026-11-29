@@ -205,9 +205,14 @@ ol {
 
 .container {
     width: 100%;
-    /* max-width: var(--container-max); */
+    justify-self: center;
+    max-width: var(--container-max);
     margin-inline: auto;
-    padding-inline: var(--container-pad);
+    padding-inline: var(--container-pad);;
+}
+
+.container--full-width {
+    max-width: 100%;
 }
 
 .section-block {

@@ -336,13 +336,23 @@
     z-index: 1;
     display: flex;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: center;
 }
 
 .editorial-banner__content {
     max-width: 420px;
     color: var(--color-white);
-    text-align: left;
+    text-align: center;
+}
+
+@media (min-width: 1024px) {
+    .editorial-banner__inner {
+        justify-content: flex-end;
+    }
+
+    .editorial-banner__content {
+        text-align: left;
+    }
 }
 
 .editorial-banner__eyebrow {
