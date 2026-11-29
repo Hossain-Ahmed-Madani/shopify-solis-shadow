@@ -1,35 +1,40 @@
 
-{% liquid
-    assign button_text = block.settings.label | default: 'Button'
-    assign button_variant = block.settings.variant | default: 'primary'
-    assign button_size = 'md'
-
-    assign button_classes = 'btn btn--' | append: button_variant | append: ' btn--' | append: button_size
-
-    assign custom_class = block.settings.button_class | strip
-
-    if custom_class != blank
-        assign button_classes = button_classes | append: ' ' | append: custom_class
-    endif
-
-    if block.settings.full_width
-        assign button_classes = button_classes | append: ' btn--full'
-    endif
+{% render 'button-snippet',
+    text: block.settings.label,
+    url: block.settings.link,
+    variant: block.settings.variant,
+    size: 'md',
+    tag: block.settings.element,
+    type: block.settings.button_type,
+    disabled: block.settings.disabled,
+    full_width: block.settings.full_width,
+    target: block.settings.target,
+    id: block.settings.element_id,
+    custom_class: block.settings.button_class,
+    attributes: block.shopify_attributes
 %}
-
-<a
-    href="{{ block.settings.link | default: '#' }}"
-    class="{{ button_classes | escape }}"
-    {{ block.shopify_attributes }}
->
-    {{- button_text | escape -}}
-</a>
 
 {% schema %}
 {
     "name": "Button",
     "tag": null,
     "settings": [
+        {
+            "type": "select",
+            "id": "element",
+            "label": "HTML Element",
+            "default": "a",
+            "options": [
+                {
+                    "label": "Anchor (Link)",
+                    "value": "a"
+                },
+                {
+                    "label": "Button",
+                    "value": "button"
+                }
+            ]
+        },
         {
             "type": "text",
             "id": "label",
@@ -66,16 +71,63 @@
             ]
         },
         {
-            "type": "text",
-            "id": "button_class",
-            "label": "Button CSS Class",
-            "default": "hero-slide__button"
+            "type": "select",
+            "id": "button_type",
+            "label": "Button Type",
+            "default": "button",
+            "options": [
+                {
+                    "label": "Button",
+                    "value": "button"
+                },
+                {
+                    "label": "Submit",
+                    "value": "submit"
+                },
+                {
+                    "label": "Reset",
+                    "value": "reset"
+                }
+            ]
+        },
+        {
+            "type": "select",
+            "id": "target",
+            "label": "Link Target",
+            "default": "_self",
+            "options": [
+                {
+                    "label": "Same Window",
+                    "value": "_self"
+                },
+                {
+                    "label": "New Window",
+                    "value": "_blank"
+                }
+            ]
+        },
+        {
+            "type": "checkbox",
+            "id": "disabled",
+            "label": "Disabled",
+            "default": false
         },
         {
             "type": "checkbox",
             "id": "full_width",
             "label": "Full Width",
             "default": true
+        },
+        {
+            "type": "text",
+            "id": "button_class",
+            "label": "Additional CSS Classes",
+            "default": "section__button"
+        },
+        {
+            "type": "text",
+            "id": "element_id",
+            "label": "HTML ID"
         }
     ],
     "presets": [

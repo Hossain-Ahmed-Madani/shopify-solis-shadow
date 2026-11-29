@@ -67,27 +67,24 @@
     ===================================================================
 -->
 <section class="editorial-banner" aria-label="The Gold Edit">
-    <img
-        src="{{ section.settings.editorial_banner | image_url: width: 2000 }}"
-        alt="{{ section.settings.editorial_banner.alt | default: section.settings.editorial_heading | escape }}"
-        class="editorial-banner__img"
-        loading="lazy"
-    />
+    {% if section.settings.editorial_banner != blank %}
+        <img
+            src="{{ section.settings.editorial_banner | image_url: width: 2000 }}"
+            alt="{{ section.settings.editorial_banner.alt | default: section.settings.editorial_heading | escape }}"
+            class="editorial-banner__img"
+            loading="lazy"
+            width="{{ section.settings.editorial_banner.width }}"
+            height="{{ section.settings.editorial_banner.height }}"
+        />
+    {% endif %}
     <div class="editorial-banner__overlay"></div>
     <div class="container editorial-banner__inner">
         <div class="editorial-banner__content">
-            <p class="editorial-banner__eyebrow">THE GOLD EDIT</p>
-            <h2 class="editorial-banner__title">Catch The Light</h2>
-            {% if section.settings.editorial_cta_label != blank %}
-                {% render 'button',
-                    text: section.settings.editorial_cta_label,
-                    url: section.settings.editorial_cta_link,
-                    variant: section.settings.editorial_cta_variant,
-                    size: 'md',
-                    disabled: false,
-                    full_width: true
-                %}
-            {% endif %}
+            <p class="editorial-banner__eyebrow">{{ section.settings.editorial_sub_heading }}</p>
+            <h2 class="editorial-banner__title">{{ section.settings.editorial_heading }}</h2>
+            <div class="editorial-banner__actions">
+                {% content_for 'blocks' %}
+            </div>
         </div>
     </div>
 </section>
@@ -112,41 +109,31 @@
             "id": "editorial_sub_heading",
             "label": "Sub Heading",
             "default": "The Gold Edit"
-        },
+        }
+    ],
+    "blocks": [
         {
-            "type": "select",
-            "id": "editorial_cta_variant",
-            "label": "Editorial Button Variant",
-            "default": "primary",
-            "options": [
+            "type": "button"
+        }
+    ],
+    "presets": [
+        {
+            "name": "Editorial Banner",
+            "settings": {
+                "editorial_heading": "Catch The Light",
+                "editorial_sub_heading": "THE GOLD EDIT"
+            },
+            "blocks": [
                 {
-                    "label": "Primary",
-                    "value": "primary"
-                },
-                {
-                    "label": "Secondary",
-                    "value": "secondary"
-                },
-                {
-                    "label": "Outlined",
-                    "value": "outlined"
-                },
-                {
-                    "label": "Text",
-                    "value": "text"
+                    "type": "button",
+                    "settings": {
+                        "label": "SHOP GOLD",
+                        "variant": "secondary",
+                        "link": "#",
+                        "button_class" : "editorial-banner__button"
+                    }
                 }
             ]
-        },
-        {
-            "type": "text",
-            "id": "editorial_cta_label",
-            "label": "Editorial Button Label",
-            "default": "SHOP NOW"
-        },
-        {
-            "type": "url",
-            "id": "editorial_cta_link",
-            "label": "Editorial Button Link"
         }
     ]
 }

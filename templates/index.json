@@ -23,22 +23,32 @@
             "button1": {
               "type": "button",
               "settings": {
+                "element": "a",
                 "label": "SHOP NOW",
                 "link": "/collections/all",
                 "variant": "primary",
+                "button_type": "button",
+                "target": "_self",
+                "disabled": false,
+                "full_width": true,
                 "button_class": "hero-slide__button",
-                "full_width": true
+                "element_id": ""
               },
               "blocks": {}
             },
             "button2": {
               "type": "button",
               "settings": {
+                "element": "a",
                 "label": "DISCOVER MORE",
                 "link": "/pages/about-us",
                 "variant": "secondary",
+                "button_type": "button",
+                "target": "_self",
+                "disabled": false,
+                "full_width": true,
                 "button_class": "hero-slide__button",
-                "full_width": true
+                "element_id": ""
               },
               "blocks": {}
             }
@@ -60,22 +70,32 @@
               "type": "button",
               "name": "Button",
               "settings": {
+                "element": "a",
                 "label": "SHOP NOW",
                 "link": "shopify://products/abingdon-blue-preppy-stripe-shirt",
                 "variant": "primary",
+                "button_type": "button",
+                "target": "_self",
+                "disabled": false,
+                "full_width": true,
                 "button_class": "hero-slide__button",
-                "full_width": true
+                "element_id": ""
               },
               "blocks": {}
             },
             "button3": {
               "type": "button",
               "settings": {
+                "element": "a",
                 "label": "SHOP GOLD",
                 "link": "/collections/gold",
                 "variant": "secondary",
+                "button_type": "button",
+                "target": "_self",
+                "disabled": false,
+                "full_width": true,
                 "button_class": "hero-slide__button",
-                "full_width": true
+                "element_id": ""
               },
               "blocks": {}
             }
@@ -96,13 +116,44 @@
         "slide_auto_play": true
       }
     },
-
-    "main" : {
-        "type": "index-section",
+    "editorial_banner_XU9jBU": {
+      "type": "editorial-banner",
+      "blocks": {
+        "button_nxNBrc": {
+          "type": "button",
+          "settings": {
+            "element": "a",
+            "label": "SHOP GOLD",
+            "link": "/collections/all",
+            "variant": "secondary",
+            "button_type": "button",
+            "target": "_self",
+            "disabled": false,
+            "full_width": true,
+            "button_class": "editorial-banner__button",
+            "element_id": ""
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "button_nxNBrc"
+      ],
+      "name": "Editorial Banner",
+      "settings": {
+        "editorial_banner": "shopify://shop_images/black-and-white-portrait-mens-fashion.jpg",
+        "editorial_heading": "Catch The Light",
+        "editorial_sub_heading": "THE GOLD EDIT"
+      }
+    },
+    "main": {
+      "type": "index-section",
+      "settings": {}
     }
   },
   "order": [
     "heroslideshow",
+    "editorial_banner_XU9jBU",
     "main"
   ]
 }
