@@ -1,3 +1,8 @@
+{% liquid
+    assign card_collection = collection
+    assign image_width = block.settings.image_width
+%}
+
 {% stylesheet %}
     /* COLLECTION CARD
    -------------------------------------------------------------------------- */
@@ -59,6 +64,28 @@
         font-size: var(--text-caption-size);
         color: var(--color-muted);
     }
+
+    /* LIQUID SETTINGS */
+    .collection-card .collection-card__media {
+        aspect-ratio: var(--card-ratio);
+        border-radius: var(--card-radius);
+        overflow: hidden;
+    }
+    .collection-card .collection-card__img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+    }
+    .collection-card--zoom:hover .collection-card__img {
+        transform: scale(1.05);
+    }
+    .collection-card--left {
+        text-align: left;
+    }
+    .collection-card--center {
+        text-align: center;
+    }
 {% endstylesheet %}
 
 <!--
@@ -67,44 +94,36 @@
     ===================================================================
 -->
 
-{% liquid
-    assign selected_collection = block.settings.collection
-    assign card_collection = selected_collection
-
-    assign image_width = block.settings.image_width | default: 600
-    assign show_product_count = block.settings.show_product_count
-    assign cta_text = block.settings.cta_text | default: 'Explore Collection'
-%}
-
 {% if card_collection != blank %}
     <a
         href="{{ card_collection.url }}"
-        class="collection-card"
+        class="collection-card collection-card--{{ block.settings.text_align }}{% if block.settings.hover_zoom %} collection-card--zoom{% endif %}"
+        style="--card-ratio: {{ block.settings.image_ratio }}; --card-radius: {{ block.settings.border_radius }}px;"
         {{ block.shopify_attributes }}
     >
         <div class="collection-card__media">
             {% if card_collection.image %}
-                {{ card_collection.image | image_url: width: image_width | image_tag: alt: card_collection.title, class: 'collection-card__img', loading: 'lazy' }}
-            {% elsif card_collection.products.first.image %}
-                {{ card_collection.products.first.image | image_url: width: image_width | image_tag: alt: card_collection.title, class: 'collection-card__img', loading: 'lazy' }}
+                {{ card_collection.image | image_url: width: 400 | image_tag: alt: card_collection.title, class: 'collection-card__img', loading: 'lazy' }}
+            {% elsif card_collection.products.first.featured_image %}
+                {{
+                    card_collection.products.first.featured_image
+                    | image_url: width: image_width
+                    | image_tag: alt: card_collection.title, class: 'collection-card__img', loading: 'lazy'
+                }}
             {% else %}
                 {{ 'collection-1' | placeholder_svg_tag: 'collection-card__img' }}
             {% endif %}
 
             {% if block.settings.show_cta %}
-                <span class="collection-card__cta">
-                    {{ cta_text | escape }}
-                </span>
+                <span class="collection-card__cta">{{ block.settings.cta_text | escape }}</span>
             {% endif %}
         </div>
 
         {% if block.settings.show_title %}
-            <h2 class="collection-card__title">
-                {{ card_collection.title | escape }}
-            </h2>
+            <h3 class="collection-card__title">{{ card_collection.title | escape }}</h3>
         {% endif %}
 
-        {% if show_product_count %}
+        {% if block.settings.show_product_count %}
             <p class="collection-card__count">
                 {{ card_collection.all_products_count }}
                 {{ block.settings.count_label | escape }}
@@ -116,60 +135,40 @@
 {% schema %}
 {
     "name": "Collection card",
+    "tag": null,
     "settings": [
+        /* { "type": "collection", "id": "collection", "label": "Collection", "info": "Used only when a section doesn't supply a collection" }, */
+        { "type": "header", "content": "Image settings" },
+       /*  { "type": "range", "id": "image_width", "label": "Image width", "min": 300, "max": 1200, "step": 100, "default": 600, "unit": "px" },  */
         {
-            "type": "collection",
-            "id": "collection",
-            "label": "Collection"
+            "type": "select",
+            "id": "image_ratio",
+            "label": "Image ratio",
+            "options": [
+                { "value": "1 / 1", "label": "Square" },
+                { "value": "3 / 4", "label": "Portrait" },
+                { "value": "4 / 3", "label": "Landscape" }
+            ],
+            "default": "3 / 4"
         },
+        { "type": "range", "id": "border_radius", "label": "Corner radius", "min": 0, "max": 40, "step": 2, "default": 8, "unit": "px" },
+        { "type": "checkbox", "id": "hover_zoom", "label": "Zoom image on hover", "default": true },
+        { "type": "header", "content": "Content settings" },
         {
-            "type": "header",
-            "content": "Image settings"
+            "type": "select",
+            "id": "text_align",
+            "label": "Text alignment",
+            "options": [
+                { "value": "left", "label": "Left" },
+                { "value": "center", "label": "Center" }
+            ],
+            "default": "left"
         },
-        {
-            "type": "range",
-            "id": "image_width",
-            "label": "Image width",
-            "min": 300,
-            "max": 1200,
-            "step": 100,
-            "default": 600,
-            "unit": "px"
-        },
-        {
-            "type": "header",
-            "content": "Content settings"
-        },
-        {
-            "type": "checkbox",
-            "id": "show_title",
-            "label": "Show collection title",
-            "default": true
-        },
-        {
-            "type": "checkbox",
-            "id": "show_product_count",
-            "label": "Show product count",
-            "default": true
-        },
-        {
-            "type": "text",
-            "id": "count_label",
-            "label": "Product count label",
-            "default": "items"
-        },
-        {
-            "type": "checkbox",
-            "id": "show_cta",
-            "label": "Show CTA",
-            "default": true
-        },
-        {
-            "type": "text",
-            "id": "cta_text",
-            "label": "CTA text",
-            "default": "Explore Collection"
-        }
+        { "type": "checkbox", "id": "show_title", "label": "Show collection title", "default": true },
+        { "type": "checkbox", "id": "show_product_count", "label": "Show product count", "default": true },
+        { "type": "text", "id": "count_label", "label": "Product count label", "default": "items" },
+        { "type": "checkbox", "id": "show_cta", "label": "Show CTA", "default": true },
+        { "type": "text", "id": "cta_text", "label": "CTA text", "default": "Explore Collection" }
     ]
 }
 {% endschema %}

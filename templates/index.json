@@ -116,6 +116,33 @@
         "slide_auto_play": true
       }
     },
+    "shop_by_category_zkz69c": {
+      "type": "shop-by-category",
+      "blocks": {
+        "collection-card": {
+          "type": "collection-card",
+          "static": true,
+          "settings": {
+            "image_ratio": "1 / 1",
+            "border_radius": 0,
+            "hover_zoom": true,
+            "text_align": "left",
+            "show_title": true,
+            "show_product_count": true,
+            "count_label": "items",
+            "show_cta": true,
+            "cta_text": "Explore Collection"
+          },
+          "blocks": {}
+        }
+      },
+      "name": "Home Category Section",
+      "settings": {
+        "home_category_section_heading": "Shop by Category",
+        "home_category_slide_navigation": true,
+        "home_category_slide_auto_play": false
+      }
+    },
     "editorial_banner_XU9jBU": {
       "type": "editorial-banner",
       "blocks": {
@@ -146,24 +173,15 @@
         "editorial_sub_heading": "THE GOLD EDIT"
       }
     },
-    "main": {
+    /* "main": {
       "type": "index-section",
       "settings": {}
-    },
-    "shop_by_category_zkz69c": {
-      "type": "shop-by-category",
-      "name": "Home Category Section",
-      "settings": {
-        "home_category_section_heading": "Shop by Category",
-        "home_category_slide_navigation": true,
-        "home_category_slide_auto_play": false
-      }
-    }
+    } */
   },
   "order": [
     "heroslideshow",
     "shop_by_category_zkz69c",
     "editorial_banner_XU9jBU",
-    "main"
+    /* "main" */
   ]
 }
